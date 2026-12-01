@@ -1,6 +1,6 @@
 ---
 title: "The Cheat Sheet"
-description: "The whole game on one page. Print it, tape it inside the snack cabinet, consult it mid-hand at your own social risk."
+description: "The whole game on one page, plus a printable version for the table."
 kicker: "Reference · 貓紙"
 hideToc: true
 ---
@@ -22,9 +22,8 @@ triplet, or a kong. You hold 13; the 14th wins it.
 
 ## The calls
 
-Pong, kong and a win are called out loud. Seung you just take — it can only
-come from your left neighbour, so there's nothing to arbitrate. However you
-claim, reveal your own tiles and lay the meld face-up; never take a discard
+Pong, kong and a win are called out loud. Seung you just take, since it can
+only come from your left neighbour. However you claim, reveal your own tiles and lay the meld face-up; never take a discard
 into your hand.
 
 | Call | Say it? | Claims | From | Beats |
@@ -34,20 +33,20 @@ into your hand.
 | Kong — kong 槓 | **"kong"** | 4th copy of your triplet | anyone, or self-drawn | seung |
 | Win — sik wu 食糊 | **"sik wu"** | your winning tile | anyone | everything |
 
-Claim window closes when the next discard lands. No appeals.
+The claim window closes when the next discard lands.
 
 ## Read the tiles
 
 Three suits, 1–9 each, four copies of every tile. Dots and bamboo you can
-just count. Characters are numbers written in Chinese — here's the decoder:
+just count. Characters are numbers written in Chinese:
 
-{{< hand tiles="c1 c2 c3 c4 c5 c6 c7 c8 c9" size="sm" caption="一 1 · 二 2 · 三 3 · 四 4 · 五 5 · 六 6 · 七 7 · 八 8 · 九 9 — sitting over 萬, ten-thousand." >}}
+{{< hand tiles="c1 c2 c3 c4 c5 c6 c7 c8 c9" size="sm" caption="一 1 · 二 2 · 三 3 · 四 4 · 五 5 · 六 6 · 七 7 · 八 8 · 九 9, written over 萬, ten thousand." >}}
 
 {{< hand tiles="d1 d2 d3 d4 d5 d6 d7 d8 d9" size="sm" caption="Dots, 1–9. Count the circles." >}}
 
 {{< hand tiles="b1 b2 b3 b4 b5 b6 b7 b8 b9" size="sm" caption="Bamboo, 1–9. Count the sticks. The 1 is a bird." >}}
 
-{{< hand tiles="we ws ww wn dr dg dw" caption="Winds — East 東, South 南, West 西, North 北 — then the dragons: red 中, green 發, and the blank white dragon." >}}
+{{< hand tiles="we ws ww wn dr dg dw" caption="Winds: East 東, South 南, West 西, North 北. Dragons: red 中, green 發, and the blank white dragon." >}}
 
 {{< hand tiles="f1 f2 f3 f4 p1 p2 p3 p4" size="sm" caption="Flowers: four seasons, four plants. Bonus points, no melds required." >}}
 
@@ -71,20 +70,20 @@ just count. Characters are numbers written in Chinese — here's the decoder:
   default a penny; table can agree on more before the first deal.
 - Ladder per person: **0=1 · 1=2 · 2=4 · 3=8 · 4=16 · 5=32 · 6=64**.
 - **Discarder pays double.** **Zi-Mo: everyone pays double.**
-- **Capped at 6 points — "Spicy" 辣.**
+- **Capped at 6 points, "Spicy" 辣.**
 - **"9-cards" called + full flush wins off you → discarder pays all debts.**
 - Chicken hands are legal by default; a **point minimum** may be applied if
   agreed before the first deal.
-- **Dealer** keeps the deal by winning — 連莊.
-- Last **14 tiles of the wall are dead** — no winner by then = wash, re-deal.
+- **Dealer** keeps the deal by winning: 連莊.
+- Last **14 tiles of the wall are dead**. No winner by then = wash, re-deal.
 
-## Emergency etiquette
+## Etiquette
 
 - Seating: Chinese people get seat priority; couples sit **across**, not adjacent.
-- "Tai-Pong" (太碰) = "I'm thinking about ponging." Binding on no one, feared by all.
+- "Tai-Pong" (太碰) = "hold on, let me think." A request for a moment, not a claim.
 - False win (詐糊): pay everyone the max.
 
 ---
 
-Lost? The [full curriculum]({{< relref "/learn" >}}) starts from zero. Found?
-{{< zh "開檯" "hoi toi" "open the table" >}}.
+New to all this? The [full curriculum]({{< relref "/learn" >}}) starts from
+zero. {{< zh "開檯" "hoi toi" "open the table" >}}!
