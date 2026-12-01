@@ -10,5 +10,5 @@ is that most of us learned it by being yelled at across a folding table, three
 rules at a time, while ma took our allowance.
 
 This curriculum fixes that. Read the chapters in order and you'll know the
-tiles, the flow, the calls, the wins, and the money math — the whole game
-exactly as it's played at the Lee table.
+tiles, the flow, the calls, the wins, and the money math, exactly as it's
+played at the Lee table.

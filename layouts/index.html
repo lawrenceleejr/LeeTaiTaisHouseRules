@@ -11,8 +11,8 @@
     <div class="hero-copy">
       <p class="hero-kicker"><span class="hero-kicker-zh" lang="zh-Hant">麻雀</span> · a field guide to the family table</p>
       <p class="hero-lede">
-        Mahjong, explained the way it was always meant to be:
-        by someone who loves you but will absolutely take your money.
+        Mahjong, explained by someone who loves you
+        and will still take your money.
       </p>
       <div class="hero-cta">
         <a class="btn btn-primary" href="{{ (site.GetPage "/learn").RelPermalink }}">Start from zero</a>
@@ -33,13 +33,13 @@
       (dict "han" "上" "rom" "seung" "en" "run, from the left")
       (dict "han" "槓" "rom" "kong" "en" "four of a kind")
       (dict "han" "食糊" "rom" "sik wu" "en" "that’s a win, pay up")
-      (dict "han" "自摸" "rom" "zi mo" "en" "self-draw, double smug")
-      (dict "han" "聽牌" "rom" "ting paai" "en" "calling — one away, act natural")
-      (dict "han" "太碰" "rom" "tai-pong" "en" "officially thinking about it")
-      (dict "han" "十三幺" "rom" "sap saam jiu" "en" "thirteen orphans, call the group chat")
+      (dict "han" "自摸" "rom" "zi mo" "en" "self-draw, everyone pays double")
+      (dict "han" "聽牌" "rom" "ting paai" "en" "calling, one tile away")
+      (dict "han" "太碰" "rom" "tai-pong" "en" "hold on, let me think")
+      (dict "han" "十三幺" "rom" "sap saam jiu" "en" "thirteen orphans")
       (dict "han" "九張" "rom" "gau zoeng" "en" "you were warned")
-      (dict "han" "辣" "rom" "laat" "en" "six points, capped, Spicy")
-      (dict "han" "詐糊" "rom" "zaa wu" "en" "false win, eternal shame")
+      (dict "han" "辣" "rom" "laat" "en" "the six-point cap")
+      (dict "han" "詐糊" "rom" "zaa wu" "en" "false win, pay everyone")
     }}
     {{- range seq 2 }}
     <span class="marquee-run">
@@ -54,7 +54,7 @@
   <div class="wrap">
     <div class="section-head">
       <h2>The curriculum</h2>
-      <p>Seven short chapters. Read them in order, or don’t — TaiTai probably isn’t your real auntie.</p>
+      <p>Seven short chapters, best read in order.</p>
     </div>
     <div class="chapter-grid">
       {{- range (where site.RegularPages "Section" "learn").ByWeight }}
@@ -76,7 +76,7 @@
     <div class="feature">
       <p class="feature-zh" lang="zh-Hant">正</p>
       <h3>Actually learnable</h3>
-      <p>Every rule in plain English, every tile drawn out, every term with its Cantonese. You’ll be losing gracefully by Friday.</p>
+      <p>Every rule in plain English, every tile drawn out, and every term with its Cantonese.</p>
     </div>
     <div class="feature">
       <p class="feature-zh" lang="zh-Hant">規</p>
@@ -95,17 +95,17 @@
   <div class="wrap teaser-grid">
     <a class="teaser-card teaser-glossary" href="{{ (site.GetPage "/glossary").RelPermalink }}">
       <h3>The glossary</h3>
-      <p>From <span class="zh"><span class="zh-han" lang="zh-Hant">食糊</span><span class="zh-rom">sik wu</span></span> to <span class="zh"><span class="zh-han" lang="zh-Hant">詐糊</span><span class="zh-rom">za wu</span></span> — talk the talk before you clack the clack.</p>
+      <p>From <span class="zh"><span class="zh-han" lang="zh-Hant">食糊</span><span class="zh-rom">sik wu</span></span> to <span class="zh"><span class="zh-han" lang="zh-Hant">詐糊</span><span class="zh-rom">zaa wu</span></span>: every word you’ll hear at the table.</p>
       <span class="teaser-link">Browse the lingo →</span>
     </a>
     <a class="teaser-card teaser-cheat" href="{{ (site.GetPage "/cheat-sheet").RelPermalink }}">
       <h3>The cheat sheet</h3>
-      <p>One page. Scoring, claims, and the payment math — plus a printable pamphlet to fold and take to the table.</p>
+      <p>Scoring, claims, and the payment math on one page, plus a printable pamphlet for the table.</p>
       <span class="teaser-link">Get the crib notes →</span>
     </a>
     <a class="teaser-card teaser-moments" href="{{ (site.GetPage "/moments").RelPermalink }}">
       <h3>Notable moments</h3>
-      <p>The running log of hands the table still talks about. Dates, places, and what happened, in as few words as it takes.</p>
+      <p>A running log of hands the table still talks about.</p>
       <span class="teaser-link">Read the record →</span>
     </a>
   </div>
