@@ -6,9 +6,9 @@
 /* ---------- tokens ---------- */
 :root {
   /* palette — light (warm cream + vermilion + felt green + gold) */
-  --bg: #faf6ed;
-  --bg-alt: #f2ecdc;
-  --surface: #fffdf6;
+  --bg: #fcfcfa;
+  --bg-alt: #f2f1ec;
+  --surface: #ffffff;
   --ink: #22271d;
   --muted: #676d5a;
   --line: rgba(34, 39, 29, 0.14);
@@ -18,7 +18,7 @@
   --green-deep: #143d33;
   --gold: #c9962e;
   --blue: #2f5d8a;
-  --shadow: 0 10px 30px -12px rgba(34, 39, 29, 0.25);
+  --shadow: 0 2px 10px -4px rgba(34, 39, 29, 0.18);
 
   /* tiles keep an ivory face in both themes */
   --tile-face: #fffdf2;
@@ -32,7 +32,7 @@
 
   /* type */
   --font-display: 'Fraunces', 'Noto Serif TC', Georgia, 'Times New Roman', serif;
-  --font-body: 'Inter', 'Noto Serif TC', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-body: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Serif TC', sans-serif;
   --font-zh: 'Noto Serif TC', 'Songti TC', 'SimSun', serif;
   --font-zh-brush: 'LXGW WenKai TC', 'Kaiti TC', 'KaiTi', 'Noto Serif TC', serif;
 
@@ -190,9 +190,7 @@ h4 {
   position: sticky;
   top: 0;
   z-index: 100;
-  background: color-mix(in srgb, var(--bg) 84%, transparent);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background: var(--bg);
   border-bottom: 1px solid var(--line);
 }
 
@@ -210,7 +208,7 @@ h4 {
   text-decoration: none;
   color: var(--ink);
   font-family: var(--font-display);
-  font-weight: 700;
+  font-weight: 600;
   font-size: 1.15rem;
   letter-spacing: -0.01em;
 }
@@ -235,11 +233,6 @@ h4 {
   flex: none;
 }
 
-.brand:hover .brand-seal {
-  transform: rotate(4deg) scale(1.05);
-  transition: transform 0.25s ease;
-}
-
 .site-nav {
   display: flex;
   gap: 0.35rem;
@@ -252,18 +245,19 @@ h4 {
   font-weight: 550;
   font-size: 0.95rem;
   padding: 0.45rem 0.85rem;
-  border-radius: 999px;
-  transition: color 0.15s ease, background 0.15s ease;
+  transition: color 0.15s ease;
 }
 
 .site-nav a:hover {
   color: var(--ink);
-  background: var(--bg-alt);
 }
 
 .site-nav a.active {
-  color: var(--red);
-  background: color-mix(in srgb, var(--red) 10%, transparent);
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--red);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.45em;
 }
 
 .header-actions {
@@ -280,17 +274,16 @@ h4 {
   color: var(--ink);
   width: 2.3rem;
   height: 2.3rem;
-  border-radius: 999px;
+  border-radius: 6px;
   cursor: pointer;
   display: inline-grid;
   place-items: center;
-  transition: border-color 0.15s ease, transform 0.15s ease;
+  transition: border-color 0.15s ease;
 }
 
 .theme-toggle:hover,
 .nav-toggle:hover {
-  border-color: var(--gold);
-  transform: translateY(-1px);
+  border-color: color-mix(in srgb, var(--ink) 45%, var(--line));
 }
 
 /* light shows moon (i.e. "switch to dark"), dark shows sun */
@@ -346,7 +339,6 @@ h4 {
   .site-nav a {
     font-size: 1.05rem;
     padding: 0.7rem 0.85rem;
-    border-radius: 10px;
   }
 
   .nav-toggle[aria-expanded='true'] span:nth-child(1) {
@@ -365,9 +357,9 @@ h4 {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  padding: 0.8rem 1.5rem;
-  border-radius: 999px;
-  font-weight: 650;
+  padding: 0.75rem 1.35rem;
+  border-radius: 6px;
+  font-weight: 600;
   font-size: 0.98rem;
   text-decoration: none;
   border: 2px solid transparent;
@@ -383,8 +375,6 @@ h4 {
 .btn-primary:hover {
   background: var(--red-deep);
   color: #fbf7ef;
-  transform: translateY(-2px);
-  box-shadow: var(--shadow);
 }
 
 .btn-ghost {
@@ -395,7 +385,6 @@ h4 {
 .btn-ghost:hover {
   border-color: var(--red);
   color: var(--red);
-  transform: translateY(-2px);
 }
 
 /* ---------- hero ---------- */
@@ -403,20 +392,6 @@ h4 {
   position: relative;
   overflow: hidden;
   padding-block: clamp(3.5rem, 9vw, 7rem) clamp(3.5rem, 8vw, 6rem);
-}
-
-.hero::before {
-  content: '';
-  position: absolute;
-  inset: -20% -10% auto auto;
-  width: 60%;
-  height: 130%;
-  background: radial-gradient(
-    closest-side,
-    color-mix(in srgb, var(--gold) 16%, transparent),
-    transparent 70%
-  );
-  pointer-events: none;
 }
 
 .hero-wrap {
@@ -437,11 +412,9 @@ h4 {
 }
 
 .hero-kicker {
-  font-size: var(--fs-sm);
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.14em;
-  color: var(--green);
+  font-size: 0.98rem;
+  font-weight: 500;
+  color: var(--muted);
   margin: 0 0 1rem;
 }
 
@@ -493,10 +466,7 @@ h4 {
   background: var(--red);
   color: #fbf7ef;
   overflow: hidden;
-  transform: rotate(-1.1deg) scale(1.02);
-  padding-block: 0.7rem;
-  margin-block: 0.5rem 0;
-  box-shadow: var(--shadow);
+  padding-block: 0.6rem;
 }
 
 .marquee-track {
@@ -515,7 +485,7 @@ h4 {
   display: inline-flex;
   align-items: baseline;
   gap: 0.4em;
-  font-family: 'Inter', sans-serif;
+  font-family: var(--font-body);
   font-size: 0.95rem;
   letter-spacing: 0.02em;
   white-space: nowrap;
@@ -538,13 +508,9 @@ h4 {
   opacity: 0.72;
 }
 
-.marquee-en::before {
-  content: '— ';
-}
-
 .marquee-dot {
-  color: var(--gold);
-  font-size: 0.8rem;
+  opacity: 0.8;
+  font-weight: 700;
 }
 
 @keyframes marquee {
@@ -561,7 +527,7 @@ h4 {
 
 .section-head h2 {
   font-size: var(--fs-2xl);
-  font-weight: 900;
+  font-weight: 600;
 }
 
 .section-head p {
@@ -586,33 +552,32 @@ h4 {
   align-items: flex-start;
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 16px;
+  border-radius: 6px;
   padding: 1.35rem 1.4rem;
   text-decoration: none;
   color: var(--ink);
-  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+  transition: border-color 0.15s ease;
 }
 
 .chapter-card:hover {
-  transform: translateY(-4px);
-  box-shadow: var(--shadow);
-  border-color: color-mix(in srgb, var(--gold) 55%, var(--line));
+  border-color: color-mix(in srgb, var(--ink) 45%, var(--line));
   color: var(--ink);
 }
 
 .chapter-num {
-  font-family: var(--font-display);
-  font-weight: 900;
-  font-size: var(--fs-xl);
-  line-height: 1;
-  color: var(--red);
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: var(--fs-md);
+  line-height: 1.35;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
   flex: none;
 }
 
 .chapter-title {
   display: block;
   font-family: var(--font-display);
-  font-weight: 700;
+  font-weight: 600;
   font-size: var(--fs-md);
   letter-spacing: -0.01em;
   margin-bottom: 0.25rem;
@@ -628,14 +593,9 @@ h4 {
 .chapter-arrow {
   margin-left: auto;
   align-self: center;
-  color: var(--gold);
+  color: var(--muted);
   font-size: var(--fs-md);
-  transition: transform 0.18s ease;
   flex: none;
-}
-
-.chapter-card:hover .chapter-arrow {
-  transform: translateX(5px);
 }
 
 .chapter-grid-list {
@@ -655,36 +615,18 @@ h4 {
   gap: 2.5rem;
 }
 
-.feature-zh {
+/* qualified so it outranks `.feature p` below: the character is itself a <p> */
+.feature .feature-zh {
   font-family: var(--font-zh-brush);
-  font-size: 2rem;
-  color: var(--red);
-  display: inline-grid;
-  place-items: center;
-  width: 4rem;
-  height: 4rem;
-  border: 3px solid var(--red);
-  border-radius: 50%;
-  transform: rotate(-5deg);
-  margin: 0 0 1.75rem;
+  font-size: 2.4rem;
+  color: var(--ink);
   line-height: 1;
-}
-
-.feature:nth-child(2) .feature-zh {
-  border-color: var(--green);
-  color: var(--green);
-  transform: rotate(3deg);
-}
-
-.feature:nth-child(3) .feature-zh {
-  border-color: var(--gold);
-  color: var(--gold);
-  transform: rotate(-2deg);
+  margin: 0 0 0.9rem;
 }
 
 .feature h3 {
   font-size: var(--fs-md);
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .feature p {
@@ -705,35 +647,23 @@ h4 {
 
 .teaser-card {
   display: block;
-  border-radius: 18px;
-  padding: 2rem 1.8rem;
+  border-radius: 6px;
+  padding: 1.6rem 1.6rem;
   text-decoration: none;
   color: var(--ink);
+  background: var(--surface);
   border: 1px solid var(--line);
-  transition: transform 0.18s ease, box-shadow 0.18s ease;
+  transition: border-color 0.15s ease;
 }
 
 .teaser-card:hover {
-  transform: translateY(-4px);
-  box-shadow: var(--shadow);
+  border-color: color-mix(in srgb, var(--ink) 45%, var(--line));
   color: var(--ink);
-}
-
-.teaser-glossary {
-  background: color-mix(in srgb, var(--gold) 14%, var(--surface));
-}
-
-.teaser-cheat {
-  background: color-mix(in srgb, var(--green) 12%, var(--surface));
-}
-
-.teaser-moments {
-  background: color-mix(in srgb, var(--red) 10%, var(--surface));
 }
 
 .teaser-card h3 {
   font-size: var(--fs-lg);
-  font-weight: 900;
+  font-weight: 600;
 }
 
 .teaser-card p {
@@ -748,18 +678,15 @@ h4 {
 
 /* ---------- doc pages ---------- */
 .doc-hero {
-  background: var(--bg-alt);
   border-bottom: 1px solid var(--line);
-  padding-block: clamp(2.75rem, 6vw, 4.5rem);
+  padding-block: clamp(2.25rem, 5vw, 3.5rem);
 }
 
 .doc-kicker {
-  font-size: var(--fs-sm);
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.14em;
-  color: var(--red);
-  margin: 0 0 0.8rem;
+  font-size: 0.98rem;
+  font-weight: 500;
+  color: var(--muted);
+  margin: 0 0 0.6rem;
 }
 
 .doc-kicker a {
@@ -776,8 +703,8 @@ h4 {
 }
 
 .doc-hero h1 {
-  font-size: clamp(2.1rem, 5vw, 3.2rem);
-  font-weight: 900;
+  font-size: clamp(2rem, 4.5vw, 2.8rem);
+  font-weight: 600;
   max-width: 22ch;
 }
 
@@ -827,11 +754,9 @@ h4 {
 }
 
 .toc-head {
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  font-size: var(--fs-sm);
-  color: var(--muted);
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--ink);
   margin: 0 0 0.6rem;
 }
 
@@ -864,7 +789,7 @@ h4 {
   .doc-toc {
     background: var(--surface);
     border: 1px solid var(--line);
-    border-radius: 14px;
+    border-radius: 6px;
     padding: 1.1rem 1.3rem;
   }
 }
@@ -882,13 +807,13 @@ h4 {
 
 .prose h2 {
   font-size: var(--fs-lg);
-  font-weight: 900;
+  font-weight: 600;
   margin: 2.2em 0 0.6em;
 }
 
 .prose h3 {
   font-size: var(--fs-md);
-  font-weight: 700;
+  font-weight: 600;
   margin: 1.8em 0 0.5em;
 }
 
@@ -906,8 +831,7 @@ h4 {
 }
 
 .prose li::marker {
-  color: var(--gold);
-  font-weight: 700;
+  color: var(--muted);
 }
 
 .prose strong {
@@ -917,25 +841,15 @@ h4 {
 .prose blockquote {
   margin: 1.6em 0;
   padding: 0.2em 0 0.2em 1.2em;
-  border-left: 4px solid var(--gold);
-  font-family: var(--font-display);
-  font-style: italic;
-  font-size: 1.1em;
-  color: var(--muted);
+  border-left: 3px solid var(--line);
+  font-size: 1.05em;
+  color: var(--ink);
 }
 
 .prose hr {
   border: 0;
+  border-top: 1px solid var(--line);
   margin: 3em 0;
-  text-align: center;
-}
-
-.prose hr::after {
-  content: '✦ ✦ ✦';
-  color: var(--gold);
-  letter-spacing: 0.8em;
-  padding-left: 0.8em;
-  font-size: 0.8rem;
 }
 
 .prose code {
@@ -963,10 +877,9 @@ h4 {
 }
 
 .prose thead th {
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 1rem;
-  border-bottom: 2px solid color-mix(in srgb, var(--gold) 60%, var(--line));
+  font-weight: 600;
+  font-size: 0.95rem;
+  border-bottom: 2px solid var(--line);
   white-space: nowrap;
 }
 
@@ -979,33 +892,29 @@ h4 {
   display: flex;
   gap: 1rem;
   align-items: flex-start;
-  border-radius: 14px;
-  padding: 1.15rem 1.3rem;
+  padding: 0.15rem 0 0.15rem 1.1rem;
   margin: 1.8em 0;
-  border: 1px solid;
+  border-left: 3px solid;
 }
 
 .callout-taitai {
-  background: color-mix(in srgb, var(--red) 7%, var(--surface));
-  border-color: color-mix(in srgb, var(--red) 28%, transparent);
+  border-color: var(--red);
 }
 
 .callout-houserule {
-  background: color-mix(in srgb, var(--green) 8%, var(--surface));
-  border-color: color-mix(in srgb, var(--green) 30%, transparent);
+  border-color: var(--green);
 }
 
 .callout-badge {
   flex: none;
-  width: 2.6rem;
-  height: 2.6rem;
+  width: 2.2rem;
+  height: 2.2rem;
   display: grid;
   place-items: center;
   border-radius: 50%;
   font-family: var(--font-zh-brush);
-  font-size: 1.4rem;
+  font-size: 1.2rem;
   color: #fbf7ef;
-  transform: rotate(-6deg);
 }
 
 .callout-taitai .callout-badge {
@@ -1014,16 +923,13 @@ h4 {
 
 .callout-houserule .callout-badge {
   background: var(--green);
-  border-radius: 0.6rem;
-  transform: rotate(4deg);
+  border-radius: 4px;
 }
 
 .callout-title {
-  font-size: var(--fs-sm);
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  margin: 0 0 0.3rem;
+  font-size: 1rem;
+  font-weight: 600;
+  margin: 0 0 0.25rem;
 }
 
 .callout-taitai .callout-title {
@@ -1155,17 +1061,15 @@ h4 {
   display: block;
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 14px;
+  border-radius: 6px;
   padding: 1rem 1.2rem;
   text-decoration: none;
   color: var(--ink);
-  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+  transition: border-color 0.15s ease;
 }
 
 .pagenav-link:hover {
-  transform: translateY(-3px);
-  border-color: color-mix(in srgb, var(--gold) 55%, var(--line));
-  box-shadow: var(--shadow);
+  border-color: color-mix(in srgb, var(--ink) 45%, var(--line));
   color: var(--ink);
 }
 
@@ -1175,17 +1079,15 @@ h4 {
 
 .pagenav-label {
   display: block;
-  font-size: var(--fs-sm);
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  color: var(--red);
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--muted);
   margin-bottom: 0.25rem;
 }
 
 .pagenav-title {
   font-family: var(--font-display);
-  font-weight: 700;
+  font-weight: 600;
 }
 
 @media (max-width: 640px) {
@@ -1205,7 +1107,7 @@ h4 {
 
 .gloss-section > h2 {
   font-size: var(--fs-lg);
-  font-weight: 900;
+  font-weight: 600;
   margin-bottom: 1.2rem;
 }
 
@@ -1218,14 +1120,8 @@ h4 {
 .gloss-card {
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 14px;
+  border-radius: 6px;
   padding: 1.2rem 1.3rem;
-  transition: transform 0.18s ease, border-color 0.18s ease;
-}
-
-.gloss-card:hover {
-  transform: translateY(-3px);
-  border-color: color-mix(in srgb, var(--gold) 55%, var(--line));
 }
 
 .gloss-han {
@@ -1237,7 +1133,7 @@ h4 {
 }
 
 .gloss-term {
-  font-weight: 750;
+  font-weight: 600;
   margin: 0;
 }
 
@@ -1256,19 +1152,17 @@ h4 {
 
 /* ---------- printable pamphlet ---------- */
 .printable {
-  background: color-mix(in srgb, var(--green) 8%, var(--surface));
-  border: 1px solid color-mix(in srgb, var(--green) 30%, transparent);
-  border-radius: 16px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 6px;
   padding: 1.5rem 1.6rem 1.6rem;
   margin: 0 0 2.5em;
 }
 
 .printable-kicker {
-  font-size: var(--fs-sm);
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  color: var(--green);
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--muted);
   margin: 0 0 0.3rem;
 }
 
@@ -1280,7 +1174,7 @@ h4 {
 /* wins over .prose h2, which would otherwise push it off the card's top edge */
 .printable .printable-head {
   font-size: var(--fs-lg);
-  font-weight: 900;
+  font-weight: 600;
   margin: 0 0 0.4rem;
 }
 
@@ -1343,23 +1237,15 @@ h4 {
   display: block;
   width: 100%;
   height: auto;
-  border-radius: 8px;
+  border-radius: 3px;
   border: 1px solid var(--line);
-  box-shadow: var(--shadow);
   background: var(--surface);
-  transition: transform 0.18s ease;
-}
-
-.printable-page:hover img {
-  transform: translateY(-3px);
 }
 
 .printable-page-label {
   display: block;
   margin-top: 0.45rem;
-  font-size: var(--fs-sm);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-size: 0.92rem;
 }
 
 @media (max-width: 480px) {
@@ -1393,14 +1279,12 @@ h4 {
 }
 
 .moment-date {
-  font-weight: 750;
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
 
 .moment-place {
-  font-size: var(--fs-sm);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  font-size: 0.95rem;
   color: var(--muted);
 }
 
@@ -1457,7 +1341,7 @@ h4 {
 
 .footer-logo {
   font-family: var(--font-display);
-  font-weight: 700;
+  font-weight: 600;
   font-size: var(--fs-md);
   display: flex;
   align-items: center;
@@ -1479,10 +1363,8 @@ h4 {
 }
 
 .footer-head {
-  font-size: var(--fs-sm);
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
+  font-size: 0.98rem;
+  font-weight: 600;
   color: var(--gold);
   margin: 0 0 0.8rem;
 }
@@ -1535,8 +1417,8 @@ h4 {
 }
 
 .notfound h1 {
-  font-size: clamp(2.2rem, 5vw, 3.2rem);
-  font-weight: 900;
+  font-size: clamp(2rem, 4.5vw, 2.8rem);
+  font-weight: 600;
 }
 
 .notfound .doc-lede {
